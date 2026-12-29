@@ -4,14 +4,14 @@ create table if not exists public.admin_users(user_id uuid primary key reference
 create table if not exists public.admin_email_allowlist(email text primary key check(email=lower(email)),created_at timestamptz not null default now());
 alter table public.admin_email_allowlist enable row level security;
 create or replace function public.sync_allowlisted_admin() returns trigger
-language plpgsql security definer set search_path=public,auth as $
+language plpgsql security definer set search_path=public,auth as $function$
 begin
   if exists(select 1 from public.admin_email_allowlist where email=lower(new.email)) then
     insert into public.admin_users(user_id) values(new.id) on conflict(user_id) do nothing;
   end if;
   return new;
 end;
-$;
+$function$;
 drop trigger if exists ox_news_auto_admin on auth.users;
 create trigger ox_news_auto_admin after insert or update of email on auth.users
 for each row execute function public.sync_allowlisted_admin();
