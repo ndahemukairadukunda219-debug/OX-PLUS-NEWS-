@@ -8,11 +8,14 @@ OX+ NEWS uses its own Supabase project. Do not use the Global Market Rwanda data
 2. Open SQL Editor and run the complete `supabase/schema.sql` file.
 3. In Project Settings → API, copy the Project URL and the anon/public key.
 4. Open `app.js` in GitHub and replace `YOUR_SUPABASE_PROJECT_URL` and `YOUR_SUPABASE_ANON_PUBLIC_KEY` with those two values.
-5. In Supabase Authentication, create the two administrator users using the two email addresses supplied by the owner. Set a strong password for each user. Do not enable public sign-ups.
-6. For each user, copy their Auth user UUID and add both UUIDs to the SQL Editor using:
-   `insert into public.admin_users(user_id) values ('FIRST_ADMIN_UUID'),('SECOND_ADMIN_UUID');`
-   Replace the placeholders with the real UUIDs. Do not use email addresses in this SQL; it requires Auth UUIDs.
-7. In Supabase Storage, create a bucket named `news-media` and set it to Public. The SQL file includes policies for administrators to upload and the public to view media. If Supabase reports a policy already exists when rerunning SQL, skip the duplicate policy statement.
+5. In the Supabase SQL Editor, add the two approved administrator email addresses to the private allowlist (replace the sample placeholders with the exact addresses supplied by the owner):
+   ```sql
+   insert into public.admin_email_allowlist(email)
+   values (lower('FIRST_ADMIN_EMAIL'), lower('SECOND_ADMIN_EMAIL'))
+   on conflict (email) do nothing;
+   ```
+6. In Supabase Authentication → Users, create an account for each allowlisted email and set a strong password. The database trigger automatically grants Admin access when either account is created. If either account already existed, re-run the schema SQL after adding the email allowlist so the backfill can authorize it.
+7. Keep public sign-ups disabled. Never share passwords or the service_role/secret key.
 
 ## 2. Publish a news story
 Open the private newsroom page at `/admin.html`. Sign in with one of the two approved administrator accounts. Enter a headline, category, short summary and full article text. Select multiple photos and/or videos in the media upload field; more than four files can be selected for one article. You may also provide an external cover image or video URL. Tick Breaking News when appropriate, then publish or save as draft.
