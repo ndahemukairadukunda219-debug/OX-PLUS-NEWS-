@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ox-plus-news.oxplusnews.workers.dev/sitemap.xml
