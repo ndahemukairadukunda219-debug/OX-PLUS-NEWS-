@@ -1,6 +1,10 @@
 name: Update OX+ NEWS sitemap
 
 on:
+  push:
+    paths:
+      - ".github/workflows/update-sitemap.yml"
+      - "app.js"
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
