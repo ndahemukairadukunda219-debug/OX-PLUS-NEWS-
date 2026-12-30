@@ -91,3 +91,7 @@ end;
 $function$;
 revoke all on function public.get_visitor_stats() from public;
 grant execute on function public.get_visitor_stats() to authenticated;
+
+
+-- Author credit shown on every published story
+alter table public.articles add column if not exists author_name text not null default '';
