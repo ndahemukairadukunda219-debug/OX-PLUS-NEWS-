@@ -3,3 +3,6 @@
 
 /* Admin cover-photo picker */
 .cover-picker{display:grid;gap:9px}.cover-choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px}.cover-choice{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:#fff}.cover-choice.selected{border:2px solid var(--blue);background:#f2f7ff}.cover-choice input{width:auto;align-self:flex-start}.cover-choice img{width:100%;height:100px;object-fit:cover;border-radius:4px}.cover-choice span{font-size:11px;overflow-wrap:anywhere}.cover-choice b{font-size:11px;color:var(--blue)}
+
+/* OX administrator entry and admin navigation */
+.ox-access{padding:9px 17px;min-width:48px;font-weight:800;letter-spacing:1px}.admin-top-actions{align-items:center}.admin-top-actions .btn{white-space:nowrap}@media(max-width:760px){.ox-access{display:inline-flex;width:max-content}.admin-top-actions{gap:6px}.admin-top-actions .btn{padding:10px 12px;font-size:12px}}
