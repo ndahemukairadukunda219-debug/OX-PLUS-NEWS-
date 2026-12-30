@@ -6,3 +6,6 @@
 
 /* OX administrator entry and admin navigation */
 .ox-access{padding:9px 17px;min-width:48px;font-weight:800;letter-spacing:1px}.admin-top-actions{align-items:center}.admin-top-actions .btn{white-space:nowrap}@media(max-width:760px){.ox-access{display:inline-flex;width:max-content}.admin-top-actions{gap:6px}.admin-top-actions .btn{padding:10px 12px;font-size:12px}}
+
+/* Website visitor analytics cards */
+.visitor-panel{margin-bottom:22px}.visitor-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.visitor-stat{display:flex;flex-direction:column;gap:6px;padding:18px;background:#f4f7fb;border:1px solid var(--line);border-radius:8px}.visitor-stat strong{font-size:27px;color:var(--blue)}.visitor-stat span{font-size:12px;color:var(--muted)}
