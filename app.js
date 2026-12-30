@@ -3,7 +3,7 @@ const SUPABASE_URL="https://kuylhjcvodgqoykebakq.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_wWLtH6VItpPlyJXdiRV1Vw_hl6QmRmB";
 const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
 const db=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
-const categories=["Rwanda","World","Politics","Business & Economy","Agriculture","Sports","Entertainment","Technology","Investigations"];
+const categories=["Rwanda","World","Politics","Business & Economy","Agriculture","Sports","Entertainment","Technology","Education","Investigations"];
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateText=d=>d?new Date(d).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"";
 const notice=(el,msg)=>{if(el)el.textContent=msg};
