@@ -64,3 +64,13 @@
 .ticker.breaking-ticker{min-height:40px;background:#dc2626;color:#fff;padding-top:7px;padding-bottom:7px}
 .ticker.breaking-ticker b{background:#7f1d1d;color:#fff}
 .ticker.breaking-ticker span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* Compact search bar; preserve the original red Breaking News ticker */
+.top-search-wrap{background:#fff;padding:6px 5%;border-bottom:1px solid var(--line)}
+.top-search-inner{max-width:680px;margin:0 auto}
+.top-search-inner input{height:34px;padding-top:0;padding-bottom:0;font-size:13px;border-radius:5px}
+.top-search-inner .search-icon{font-size:21px;left:12px}
+.ticker.breaking-ticker{background:#dc2626;color:#fff}
+.ticker.breaking-ticker b{background:#7f1d1d;color:#fff}
+@media(max-width:760px){.top-search-wrap{padding:6px 16px}.top-search-inner{max-width:100%}.top-search-inner input{height:34px}}
