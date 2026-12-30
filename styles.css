@@ -9,3 +9,6 @@
 
 /* Website visitor analytics cards */
 .visitor-panel{margin-bottom:22px}.visitor-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.visitor-stat{display:flex;flex-direction:column;gap:6px;padding:18px;background:#f4f7fb;border:1px solid var(--line);border-radius:8px}.visitor-stat strong{font-size:27px;color:var(--blue)}.visitor-stat span{font-size:12px;color:var(--muted)}
+
+/* Website visitors bar chart */
+.visitor-chart{padding:16px 10px 4px;overflow-x:auto}.visitor-chart-bars{min-width:420px;height:245px;display:flex;align-items:stretch;justify-content:space-around;gap:18px;border-bottom:1px solid var(--line);padding:0 8px}.visitor-bar-column{flex:1;min-width:55px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:9px}.visitor-bar-column strong{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}.visitor-bar-track{height:175px;width:min(52px,75%);display:flex;align-items:flex-end;background:#f0f4f9;border-radius:7px 7px 0 0;overflow:hidden}.visitor-bar{width:100%;min-height:2px;background:linear-gradient(180deg,#3989e8,#1265c7);border-radius:6px 6px 0 0;transition:height .35s ease}.visitor-bar-column span{min-height:30px;text-align:center;font-size:11px;color:var(--muted)}
