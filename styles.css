@@ -93,3 +93,7 @@ body .ticker.breaking-ticker span{color:#fff!important;white-space:nowrap;overfl
 @media(max-width:760px){body .top-search-wrap{padding:6px 16px!important}body .top-search-inner{max-width:100%!important}body .top-search-inner input#newsSearch{height:34px!important}}
 
 body .ticker.breaking-ticker #breakingTicker{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;font-weight:600!important}
+
+
+/* White headlines only; keep BREAKING NEWS label styling unchanged */
+html body .ticker.breaking-ticker > #breakingTicker, html body .ticker.breaking-ticker > #breakingTicker * { color:#fff !important; -webkit-text-fill-color:#fff !important; opacity:1 !important; }
