@@ -46,13 +46,7 @@
 
       <a href="#gallery">Gallery</a>
 
-      <a href="#most-read">Most read</a>
-
-      <a href="#about">About Us</a>
-
-      <a href="#contact">Contact Us</a>
-
-    <a
+      <a href="#most-read">Most read</a><a
       class="btn ox-access"
       href="admin.html"
       aria-label="OX administrator login">
@@ -225,7 +219,7 @@
     </section>
 
     <!-- ABOUT US -->
-    <section id="about" class="section info-section">
+    <section id="about" class="section info-section hidden" aria-hidden="true">
       <div class="section-head">
         <div>
           <p class="eyebrow">WHO WE ARE</p>
@@ -240,7 +234,7 @@
     </section>
 
     <!-- CONTACT US -->
-    <section id="contact" class="section info-section">
+    <section id="contact" class="section info-section hidden" aria-hidden="true">
       <div class="section-head">
         <div>
           <p class="eyebrow">GET IN TOUCH</p>
@@ -282,6 +276,11 @@
         <button class="btn" type="submit">
           Subscribe
         </button>
+
+        <div class="newsletter-info-actions" aria-label="More about OX+ NEWS">
+          <button class="btn secondary" type="button" data-info-toggle="about">About Us</button>
+          <button class="btn secondary" type="button" data-info-toggle="contact">Contact Us</button>
+        </div>
 
         <p
           id="newsletterMessage"
