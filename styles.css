@@ -49,3 +49,10 @@
 
 /* Newsletter buttons for toggled About and Contact panels */
 .newsletter-info-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}.newsletter-info-actions .btn{padding:10px 15px;font-size:12px;background:var(--blue);color:#fff;border:1px solid var(--blue)}.newsletter-info-actions .btn:hover{background:#084f9f;border-color:#084f9f;color:#fff}.info-section{scroll-margin-top:90px}
+
+/* Top search bar replaces the scrolling headline ticker */
+.top-search-wrap{background:var(--navy);padding:12px 5%;}
+.top-search-inner{max-width:1160px;margin:0 auto;position:relative;display:flex;align-items:center;}
+.top-search-inner .search-icon{position:absolute;left:15px;color:#6e7b8d;font-size:25px;line-height:1;pointer-events:none;}
+.top-search-inner input{width:100%;height:44px;padding:0 16px 0 48px;border:1px solid #d8e0e9;border-radius:6px;background:#fff;font:15px 'DM Sans',sans-serif;outline:none;}
+.top-search-inner input:focus{border-color:#3989e8;box-shadow:0 0 0 3px #3989e833;}
