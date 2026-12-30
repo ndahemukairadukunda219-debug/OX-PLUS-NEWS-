@@ -45,3 +45,7 @@
 
 /* About and contact information sections */
 .info-section{padding-top:38px;padding-bottom:38px}.info-panel{max-width:850px;padding:24px 26px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;background:#f8fafd}.info-panel p{margin:0 0 13px;color:var(--muted);font-size:15px;line-height:1.8}.info-panel p:last-child{margin-bottom:0}.info-panel strong{color:var(--navy)}
+
+
+/* Newsletter buttons for toggled About and Contact panels */
+.newsletter-info-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}.newsletter-info-actions .btn{padding:10px 15px;font-size:12px}.info-section{scroll-margin-top:90px}
