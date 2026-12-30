@@ -1,13 +1,273 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="OX+ NEWS — independent journalism from Rwanda and the world."><title>OX+ NEWS | Truth. Facts. Impact.</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
-<header class="top"><a class="brand" href="index.html"><span>OX<span class="plus">+</span></span><small>NEWS</small></a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button><nav id="nav"><a href="#latest">Latest</a><a href="#categories">Categories</a><a href="#gallery">Gallery</a><a href="#most-read">Most read</a><a class="btn ox-access" href="admin.html" aria-label="OX administrator login">OX</a></nav></header>
-<div class="ticker"><b>BREAKING NEWS</b><span id="breakingTicker">TRUTH. FACTS. IMPACT. · Independent journalism from Rwanda and the world.</span></div>
-<main><section class="hero"><div><p class="eyebrow">INDEPENDENT JOURNALISM</p><h1>News that matters.<br><em>Facts that count.</em></h1><p>Reliable reporting, clear perspectives and stories that make an impact.</p><a class="btn" href="#latest">Explore the latest</a></div><div class="hero-art"><div class="orbit">OX<span>+</span></div><small>TRUTH · FACTS · IMPACT</small></div></section>
-<section class="section search-section"><label for="newsSearch">Search news</label><input id="newsSearch" type="search" placeholder="Search headlines, topics or categories…"></section>
-<section id="breaking" class="section"><div class="section-head"><div><p class="eyebrow">LATEST ALERTS</p><h2>Breaking News</h2></div></div><div id="breakingStories" class="stories"><p class="muted">Loading…</p></div></section>
-<section id="categories" class="section"><div class="section-head"><div><p class="eyebrow">EXPLORE</p><h2>News categories</h2></div></div><div class="category-grid" id="categoryGrid"></div></section>
-<section id="latest" class="section"><div class="section-head"><div><p class="eyebrow">STAY INFORMED</p><h2>Latest stories</h2></div><span class="muted" id="storyCount"></span></div><div id="stories" class="stories"><p class="muted">Loading stories…</p></div></section>
-<section id="most-read" class="section"><div class="section-head"><div><p class="eyebrow">TRENDING</p><h2>Most read</h2></div></div><div id="mostRead" class="stories"><p class="muted">Loading…</p></div></section>
-<section id="gallery" class="section"><div class="section-head"><div><p class="eyebrow">IN PICTURES & VIDEO</p><h2>Photo & video gallery</h2></div></div><div id="mediaGallery" class="gallery-grid"><p class="muted">Loading…</p></div></section>
-<section class="newsletter section"><div><p class="eyebrow">STAY UPDATED</p><h2>News in your inbox</h2><p>Subscribe to receive updates from OX+ NEWS.</p></div><form id="newsletterForm"><label for="newsletterEmail">Email address</label><input id="newsletterEmail" name="email" type="email" required placeholder="you@example.com"><button class="btn" type="submit">Subscribe</button><p id="newsletterMessage" class="form-message" aria-live="polite"></p></form></section></main>
-<footer><a class="brand" href="#"><span>OX<span class="plus">+</span></span><small>NEWS</small></a><p>TRUTH. FACTS. IMPACT.</p><small>© <span id="year"></span> OX+ NEWS. All rights reserved.</small></footer><script src="app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="OX+ NEWS — independent journalism from Rwanda and the world.">
+
+  <title>OX+ NEWS | Truth. Facts. Impact.</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="top">
+
+    <a class="brand" href="index.html">
+      <span>OX<span class="plus">+</span></span>
+      <small>NEWS</small>
+    </a>
+
+    <button
+      class="menu"
+      id="menuBtn"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="nav">
+      ☰
+    </button>
+
+    <!-- MAIN NAVIGATION -->
+    <nav id="nav">
+
+      <a href="index.html" class="active" aria-current="page">
+        Home
+      </a>
+
+      <a href="#latest">Latest</a>
+
+      <a href="#categories">Categories</a>
+
+      <a href="#gallery">Gallery</a>
+
+      <a href="#most-read">Most read</a>
+
+      <a
+        class="btn ox-access"
+        href="admin.html"
+        aria-label="OX administrator login">
+        OX
+      </a>
+
+    </nav>
+
+  </header>
+
+  <!-- BREAKING NEWS TICKER -->
+  <div class="ticker">
+    <b>BREAKING NEWS</b>
+    <span id="breakingTicker">
+      TRUTH. FACTS. IMPACT. · Independent journalism from Rwanda and the world.
+    </span>
+  </div>
+
+  <main>
+
+    <!-- HERO / HOME SECTION -->
+    <section class="hero">
+
+      <div>
+
+        <p class="eyebrow">INDEPENDENT JOURNALISM</p>
+
+        <h1>
+          News that matters.<br>
+          <em>Facts that count.</em>
+        </h1>
+
+        <p>
+          Reliable reporting, clear perspectives and stories that make an impact.
+        </p>
+
+        <a class="btn" href="#latest">
+          Explore the latest
+        </a>
+
+      </div>
+
+      <div class="hero-art">
+
+        <div class="orbit">
+          OX<span>+</span>
+        </div>
+
+        <small>TRUTH · FACTS · IMPACT</small>
+
+      </div>
+
+    </section>
+
+    <!-- SEARCH NEWS -->
+    <section class="section search-section">
+
+      <label for="newsSearch">Search news</label>
+
+      <input
+        id="newsSearch"
+        type="search"
+        placeholder="Search headlines, topics or categories…">
+
+    </section>
+
+    <!-- BREAKING NEWS -->
+    <section id="breaking" class="section">
+
+      <div class="section-head">
+
+        <div>
+          <p class="eyebrow">LATEST ALERTS</p>
+          <h2>Breaking News</h2>
+        </div>
+
+      </div>
+
+      <div id="breakingStories" class="stories">
+        <p class="muted">Loading…</p>
+      </div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="section">
+
+      <div class="section-head">
+
+        <div>
+          <p class="eyebrow">EXPLORE</p>
+          <h2>News categories</h2>
+        </div>
+
+      </div>
+
+      <div class="category-grid" id="categoryGrid"></div>
+
+    </section>
+
+    <!-- LATEST STORIES -->
+    <section id="latest" class="section">
+
+      <div class="section-head">
+
+        <div>
+          <p class="eyebrow">STAY INFORMED</p>
+          <h2>Latest stories</h2>
+        </div>
+
+        <span class="muted" id="storyCount"></span>
+
+      </div>
+
+      <div id="stories" class="stories">
+        <p class="muted">Loading stories…</p>
+      </div>
+
+    </section>
+
+    <!-- MOST READ -->
+    <section id="most-read" class="section">
+
+      <div class="section-head">
+
+        <div>
+          <p class="eyebrow">TRENDING</p>
+          <h2>Most read</h2>
+        </div>
+
+      </div>
+
+      <div id="mostRead" class="stories">
+        <p class="muted">Loading…</p>
+      </div>
+
+    </section>
+
+    <!-- PHOTO AND VIDEO GALLERY -->
+    <section id="gallery" class="section">
+
+      <div class="section-head">
+
+        <div>
+          <p class="eyebrow">IN PICTURES & VIDEO</p>
+          <h2>Photo & video gallery</h2>
+        </div>
+
+      </div>
+
+      <div id="mediaGallery" class="gallery-grid">
+        <p class="muted">Loading…</p>
+      </div>
+
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter section">
+
+      <div>
+
+        <p class="eyebrow">STAY UPDATED</p>
+
+        <h2>News in your inbox</h2>
+
+        <p>
+          Subscribe to receive updates from OX+ NEWS.
+        </p>
+
+      </div>
+
+      <form id="newsletterForm">
+
+        <label for="newsletterEmail">Email address</label>
+
+        <input
+          id="newsletterEmail"
+          name="email"
+          type="email"
+          required
+          placeholder="you@example.com">
+
+        <button class="btn" type="submit">
+          Subscribe
+        </button>
+
+        <p
+          id="newsletterMessage"
+          class="form-message"
+          aria-live="polite">
+        </p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+
+    <a class="brand" href="index.html">
+
+      <span>OX<span class="plus">+</span></span>
+
+      <small>NEWS</small>
+
+    </a>
+
+    <p>TRUTH. FACTS. IMPACT.</p>
+
+    <small>
+      © <span id="year"></span> OX+ NEWS. All rights reserved.
+    </small>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script src="app.js"></script>
+
+</body>
+</html>
