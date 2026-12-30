@@ -79,3 +79,15 @@
 /* Only the BREAKING NEWS label is red; ticker background stays blue */
 .ticker.breaking-ticker{background:var(--blue);color:#fff}
 .ticker.breaking-ticker b{background:#dc2626;color:#fff}
+
+
+/* FINAL OX+ NEWS colours: compact search with red outline; blue ticker with red BREAKING label */
+body .top-search-wrap{background:#fff!important;padding:6px 5%!important;border:0!important}
+body .top-search-inner{width:100%;max-width:680px!important;margin:0 auto!important;position:relative;display:flex;align-items:center}
+body .top-search-inner input#newsSearch{display:block;width:100%;height:34px!important;padding:0 14px 0 42px!important;border:2px solid #dc2626!important;border-radius:5px!important;background:#fff!important;color:#172437!important;font-size:13px!important;box-shadow:none!important;outline:none!important}
+body .top-search-inner input#newsSearch:focus{border-color:#b91c1c!important;box-shadow:0 0 0 2px #dc262633!important}
+body .top-search-inner .search-icon{left:12px!important;color:#dc2626!important;font-size:21px!important}
+body .ticker.breaking-ticker{display:flex!important;min-height:40px!important;background:#1265c7!important;color:#fff!important;padding:7px max(calc((100% - 1160px)/2),5%)!important}
+body .ticker.breaking-ticker b{display:inline-block!important;background:#dc2626!important;color:#fff!important;padding:5px 9px!important}
+body .ticker.breaking-ticker span{color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:760px){body .top-search-wrap{padding:6px 16px!important}body .top-search-inner{max-width:100%!important}body .top-search-inner input#newsSearch{height:34px!important}}
