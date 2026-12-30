@@ -1,0 +1,86 @@
+name: Update OX+ NEWS sitemap
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap from published stories
+        env:
+          SUPABASE_URL: https://kuylhjcvodgqoykebakq.supabase.co
+          SUPABASE_KEY: sb_publishable_wWLtH6VItpPlyJXdiRV1Vw_hl6QmRmB
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import os
+          import urllib.request
+          import urllib.parse
+          import xml.etree.ElementTree as ET
+
+          base = "https://ox-plus-news.oxplusnews.workers.dev"
+          params = urllib.parse.urlencode({
+              "select": "id,published_at",
+              "status": "eq.published",
+              "order": "published_at.desc",
+              "limit": "1000"
+          })
+          request = urllib.request.Request(
+              os.environ["SUPABASE_URL"] + "/rest/v1/articles?" + params,
+              headers={
+                  "apikey": os.environ["SUPABASE_KEY"],
+                  "Authorization": "Bearer " + os.environ["SUPABASE_KEY"],
+                  "Accept": "application/json"
+              }
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              stories = __import__("json").loads(response.read().decode("utf-8"))
+
+          urlset = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+          def add_url(loc, lastmod, priority):
+              item = ET.SubElement(urlset, "url")
+              ET.SubElement(item, "loc").text = loc
+              if lastmod:
+                  ET.SubElement(item, "lastmod").text = lastmod[:10]
+              ET.SubElement(item, "changefreq").text = "daily"
+              ET.SubElement(item, "priority").text = priority
+
+          add_url(base + "/", today, "1.0")
+          add_url(base + "/about.html", today, "0.5")
+          add_url(base + "/contact.html", today, "0.5")
+
+          for story in stories:
+              story_id = story.get("id")
+              if story_id is None:
+                  continue
+              published = story.get("published_at") or today
+              loc = base + "/article.html?id=" + urllib.parse.quote(str(story_id), safe="")
+              add_url(loc, published, "0.8")
+
+          ET.indent(urlset, space="  ")
+          ET.ElementTree(urlset).write("sitemap.xml", encoding="utf-8", xml_declaration=True)
+          print(f"Generated sitemap with {len(stories)} published article(s).")
+          PY
+
+      - name: Commit sitemap if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Sitemap is already up to date."
+          else
+            git commit -m "Automatically update sitemap with published stories"
+            git push
+          fi
