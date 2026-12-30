@@ -91,3 +91,5 @@ body .ticker.breaking-ticker{display:flex!important;min-height:40px!important;ba
 body .ticker.breaking-ticker b{display:inline-block!important;background:#dc2626!important;color:#fff!important;padding:5px 9px!important}
 body .ticker.breaking-ticker span{color:#fff!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){body .top-search-wrap{padding:6px 16px!important}body .top-search-inner{max-width:100%!important}body .top-search-inner input#newsSearch{height:34px!important}}
+
+body .ticker.breaking-ticker #breakingTicker{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;font-weight:600!important}
