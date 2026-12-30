@@ -48,4 +48,4 @@
 
 
 /* Newsletter buttons for toggled About and Contact panels */
-.newsletter-info-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}.newsletter-info-actions .btn{padding:10px 15px;font-size:12px}.info-section{scroll-margin-top:90px}
+.newsletter-info-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}.newsletter-info-actions .btn{padding:10px 15px;font-size:12px;background:var(--blue);color:#fff;border:1px solid var(--blue)}.newsletter-info-actions .btn:hover{background:#084f9f;border-color:#084f9f;color:#fff}.info-section{scroll-margin-top:90px}
