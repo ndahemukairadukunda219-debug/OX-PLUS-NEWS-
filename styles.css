@@ -74,3 +74,8 @@
 .ticker.breaking-ticker{background:#dc2626;color:#fff}
 .ticker.breaking-ticker b{background:#7f1d1d;color:#fff}
 @media(max-width:760px){.top-search-wrap{padding:6px 16px}.top-search-inner{max-width:100%}.top-search-inner input{height:34px}}
+
+
+/* Only the BREAKING NEWS label is red; ticker background stays blue */
+.ticker.breaking-ticker{background:var(--blue);color:#fff}
+.ticker.breaking-ticker b{background:#dc2626;color:#fff}
