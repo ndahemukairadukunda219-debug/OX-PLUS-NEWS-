@@ -153,3 +153,6 @@ html body .ticker.breaking-ticker > #breakingTicker, html body .ticker.breaking-
 .top-search-inner input{min-width:0;flex:1}
 .top-search-inner select{width:220px;flex:0 0 220px;height:42px;padding:0 12px;border:1px solid #d8e0e9;border-radius:6px;background:#fff;font:14px 'DM Sans',sans-serif;color:var(--ink)}
 @media(max-width:600px){.top-search-inner{flex-wrap:wrap}.top-search-inner input{flex:1 1 100%}.top-search-inner select{width:100%;flex:1 1 100%}}
+
+/* SEO fields in newsroom editor */
+.seo-editor{display:grid;gap:12px;padding:16px;border:1px solid #cbd8e8;border-left:4px solid #1265c7;border-radius:7px;background:#f7faff}.seo-editor h3{margin:0;color:#102b4e;font:700 16px Manrope}.seo-editor p{margin:0}
