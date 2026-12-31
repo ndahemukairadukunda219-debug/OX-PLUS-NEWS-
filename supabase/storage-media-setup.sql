@@ -6,7 +6,7 @@ values (
   'news-media',
   true,
   104857600,
-  array['image/*', 'video/mp4', 'video/webm', 'video/ogg']::text[]
+  array['image/*', 'video/*']::text[]
 )
 on conflict (id) do update
 set public = excluded.public,
