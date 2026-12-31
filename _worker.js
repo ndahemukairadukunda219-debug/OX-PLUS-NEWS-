@@ -49,7 +49,7 @@ async function articlePage(request, env) {
     const seoTitle = String(article.seo_title || `${article.title} | OX+ NEWS`).trim();
     const seoDescription = String(article.seo_description || article.excerpt || article.content || "Read the latest news from Rwanda, Africa and around the world on OX+ NEWS.")
       .replace(/\s+/g, " ").trim().slice(0, 160);
-    const canonical = new URL("/article.html", url.origin);
+    const canonical = new URL("/article", url.origin);
     canonical.searchParams.set("id", article.id);
     const imageUrl = article.image_url || "";
     let html = await assetResponse.text();
@@ -102,7 +102,7 @@ async function articlePage(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/article.html" && (request.method === "GET" || request.method === "HEAD")) {
+    if ((url.pathname === "/article" || url.pathname === "/article.html") && (request.method === "GET" || request.method === "HEAD")) {
       if (request.method === "HEAD") return env.ASSETS.fetch(request);
       return articlePage(request, env);
     }
