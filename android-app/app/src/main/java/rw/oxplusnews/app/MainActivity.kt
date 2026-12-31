@@ -7,10 +7,8 @@ import android.os.Bundle
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
-import androidx.activity.ComponentActivity
-import androidx.activity.OnBackPressedCallback
 
-class MainActivity : ComponentActivity() {
+class MainActivity : android.app.Activity() {
     private lateinit var webView: WebView
     private val homeUrl = "https://ox-plus-news.oxplusnews.workers.dev/"
 
@@ -42,11 +40,12 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) webView.loadUrl(homeUrl)
         else webView.restoreState(savedInstanceState)
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (webView.canGoBack()) webView.goBack() else finish()
-            }
-        })
+    
+    }
+
+    @Deprecated("Deprecated in Android API; retained for system back navigation")
+    override fun onBackPressed() {
+        if (webView.canGoBack()) webView.goBack() else super.onBackPressed()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
