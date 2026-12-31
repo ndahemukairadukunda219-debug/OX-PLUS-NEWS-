@@ -35,28 +35,37 @@ async function getPublishedArticle(id) {
   return rows[0] || null;
 }
 
+function articleIdFromUrl(url) {
+  return url.searchParams.get("id") || url.pathname.match(/^\\/article\\/(\\d+)\\/?$/)?.[1] || null;
+}
+
 async function articlePage(request, env) {
   const url = new URL(request.url);
-  const id = url.searchParams.get("id");
+  const id = articleIdFromUrl(url);
   if (!id) return env.ASSETS.fetch(request);
 
+  const assetResponse = await env.ASSETS.fetch(new Request(new URL("/article.html", url.origin), {
+    method: "GET",
+    headers: request.headers
+  }));
+  const headers = new Headers(assetResponse.headers);
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.set("Cache-Control", "no-store");
+  const originalHtml = await assetResponse.text();
+  const injectId = html => html.replace("</head>", `  <script>window.OX_NEWS_ARTICLE_ID=${JSON.stringify(String(id))};</script>\\n</head>`);
+
   try {
-    const [article, assetResponse] = await Promise.all([
-      getPublishedArticle(id),
-      env.ASSETS.fetch(new Request(new URL("/article.html", url.origin), request))
-    ]);
-    if (!article) return assetResponse;
+    const article = await getPublishedArticle(id);
+    if (!article) return new Response(injectId(originalHtml), { status: assetResponse.status, headers });
 
     const seoTitle = String(article.seo_title || `${article.title} | OX+ NEWS`).trim();
-    const seoDescription = String(article.seo_description || article.excerpt || article.content || "Read the latest news from Rwanda, Africa and around the world on OX+ NEWS.")
-      .replace(/\s+/g, " ").trim().slice(0, 160);
-    const canonical = new URL("/article", url.origin);
-    canonical.searchParams.set("id", article.id);
+    const seoDescription = String(article.seo_description || article.excerpt || article.content || "Read the latest news from Rwanda, Africa and around the world on OX+ NEWS")
+      .replace(/\\s+/g, " ").trim().slice(0, 160);
+    const canonical = new URL(`/article/${encodeURIComponent(article.id)}`, url.origin);
     const imageUrl = article.image_url || "";
-    let html = await assetResponse.text();
-    html = html.replace("</head>", `  <script>window.OX_NEWS_ARTICLE_ID=${JSON.stringify(String(id))};</script>\n</head>`);
+    let html = injectId(originalHtml);
 
-    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
+    html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
     html = setMeta(html, "name", "description", seoDescription);
     html = setMeta(html, "name", "robots", "index,follow,max-image-preview:large");
     html = setMeta(html, "property", "og:type", "article");
@@ -72,10 +81,10 @@ async function articlePage(request, env) {
     html = setMeta(html, "name", "twitter:image", imageUrl);
 
     const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonical.href)}">`;
-    if (/<link\s+rel=["']canonical["']/i.test(html)) {
-      html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
+    if (/<link\\s+rel=["']canonical["']/i.test(html)) {
+      html = html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
     } else {
-      html = html.replace("</head>", `  ${canonicalTag}\n</head>`);
+      html = html.replace("</head>", `  ${canonicalTag}\\n</head>`);
     }
 
     const structuredData = {
@@ -89,18 +98,14 @@ async function articlePage(request, env) {
       publisher: { "@type": "Organization", name: "OX+ NEWS" },
       mainEntityOfPage: canonical.href
     };
-    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>\n</head>`);
+    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\\\u003c")}</script>\\n</head>`);
 
-    const headers = new Headers(assetResponse.headers);
-    headers.set("Content-Type", "text/html; charset=utf-8");
-    headers.set("Cache-Control", "public, max-age=60");
     return new Response(html, { status: assetResponse.status, headers });
   } catch (error) {
-    console.error("Article preview rendering failed:", error);
-    return env.ASSETS.fetch(request);
+    console.error("Article rendering failed:", error);
+    return new Response(injectId(originalHtml), { status: assetResponse.status, headers });
   }
 }
-
 
 function xmlEscape(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -131,7 +136,7 @@ async function sitemapResponse(request, env) {
       { loc: `${origin}/about.html`, priority: "0.5" },
       { loc: `${origin}/contact.html`, priority: "0.5" },
       ...(Array.isArray(articles) ? articles : []).map(article => ({
-        loc: `${origin}/article?id=${encodeURIComponent(article.id)}`,
+        loc: `${origin}/article/${encodeURIComponent(article.id)}`,
         lastmod: article.published_at ? new Date(article.published_at).toISOString().slice(0, 10) : "",
         priority: "0.8"
       }))
@@ -159,7 +164,7 @@ export default {
       }
       return sitemapResponse(request, env);
     }
-    if ((url.pathname === "/article" || url.pathname === "/article.html") && (request.method === "GET" || request.method === "HEAD")) {
+    if ((url.pathname === "/article" || url.pathname === "/article.html" || /^\\/article\\/\\d+\\/?$/.test(url.pathname)) && (request.method === "GET" || request.method === "HEAD")) {
       if (request.method === "HEAD") return env.ASSETS.fetch(request);
       return articlePage(request, env);
     }
