@@ -37,7 +37,7 @@ async function getPublishedArticle(id) {
 
 function articleIdFromUrl(url) {
   const parts = url.pathname.split("/").filter(Boolean);
-  const pathId = parts.length === 2 && parts[0] === "article" && /^\\d+$/.test(parts[1]) ? parts[1] : null;
+  const pathId = parts.length === 2 && parts[0] === "article" && parts[1].length > 0 && [...parts[1]].every(char => char >= "0" && char <= "9") ? parts[1] : null;
   return url.searchParams.get("id") || pathId || null;
 }
 
