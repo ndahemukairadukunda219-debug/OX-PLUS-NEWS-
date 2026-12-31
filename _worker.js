@@ -54,7 +54,7 @@ async function articlePage(request, env) {
   headers.set("Content-Type", "text/html; charset=utf-8");
   headers.set("Cache-Control", "no-store");
   const originalHtml = await assetResponse.text();
-  const injectId = html => html.replace("</head>", `  <script>window.OX_NEWS_ARTICLE_ID=${JSON.stringify(String(id))};</script>\\n</head>`);
+  const injectId = html => html.replace("</head>", `  <script>window.OX_NEWS_ARTICLE_ID=${JSON.stringify(String(id))};</script>\n</head>`);
 
   try {
     const article = await getPublishedArticle(id);
@@ -62,12 +62,12 @@ async function articlePage(request, env) {
 
     const seoTitle = String(article.seo_title || `${article.title} | OX+ NEWS`).trim();
     const seoDescription = String(article.seo_description || article.excerpt || article.content || "Read the latest news from Rwanda, Africa and around the world on OX+ NEWS")
-      .replace(/\\s+/g, " ").trim().slice(0, 160);
+      .replace(/\s+/g, " ").trim().slice(0, 160);
     const canonical = new URL(`/article/${encodeURIComponent(article.id)}`, url.origin);
     const imageUrl = article.image_url || "";
     let html = injectId(originalHtml);
 
-    html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
+    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
     html = setMeta(html, "name", "description", seoDescription);
     html = setMeta(html, "name", "robots", "index,follow,max-image-preview:large");
     html = setMeta(html, "property", "og:type", "article");
@@ -83,11 +83,7 @@ async function articlePage(request, env) {
     html = setMeta(html, "name", "twitter:image", imageUrl);
 
     const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonical.href)}">`;
-    if (/<link\\s+rel=["']canonical["']/i.test(html)) {
-      html = html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
-    } else {
-      html = html.replace("</head>", `  ${canonicalTag}\\n</head>`);
-    }
+    html = html.replace("</head>", `  ${canonicalTag}\n</head>`);
 
     const structuredData = {
       "@context": "https://schema.org",
@@ -100,7 +96,7 @@ async function articlePage(request, env) {
       publisher: { "@type": "Organization", name: "OX+ NEWS" },
       mainEntityOfPage: canonical.href
     };
-    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\\\u003c")}</script>\\n</head>`);
+    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>\n</head>`);
 
     return new Response(html, { status: assetResponse.status, headers });
   } catch (error) {
