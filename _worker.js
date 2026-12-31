@@ -36,7 +36,9 @@ async function getPublishedArticle(id) {
 }
 
 function articleIdFromUrl(url) {
-  return url.searchParams.get("id") || url.pathname.match(/^\\/article\\/(\\d+)\\/?$/)?.[1] || null;
+  const parts = url.pathname.split("/").filter(Boolean);
+  const pathId = parts.length === 2 && parts[0] === "article" && /^\\d+$/.test(parts[1]) ? parts[1] : null;
+  return url.searchParams.get("id") || pathId || null;
 }
 
 async function articlePage(request, env) {
@@ -164,7 +166,7 @@ export default {
       }
       return sitemapResponse(request, env);
     }
-    if ((url.pathname === "/article" || url.pathname === "/article.html" || /^\\/article\\/\\d+\\/?$/.test(url.pathname)) && (request.method === "GET" || request.method === "HEAD")) {
+    if ((url.pathname === "/article" || url.pathname === "/article.html" || url.pathname.startsWith("/article/")) && (request.method === "GET" || request.method === "HEAD")) {
       if (request.method === "HEAD") return env.ASSETS.fetch(request);
       return articlePage(request, env);
     }
