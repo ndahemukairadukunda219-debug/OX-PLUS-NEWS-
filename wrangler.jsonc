@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.cloudflare.com/wrangler/config-schema.json",
+  "name": "ox-plus-news",
+  "main": "./_worker.js",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/article.html"]
+  }
+}
