@@ -9,10 +9,10 @@ function escapeHtml(value) {
 
 function setMeta(html, attribute, name, value) {
   const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`<meta\\s+[^>]*${attribute}=["']${escapedName}["'][^>]*>`, "i");
+  const pattern = new RegExp(`<meta\s+[^>]*${attribute}=["']${escapedName}["'][^>]*>`, "i");
   const tag = `<meta ${attribute}="${name}" content="${escapeHtml(value)}">`;
   if (pattern.test(html)) return html.replace(pattern, tag);
-  return html.replace("</head>", `  ${tag}\\n</head>`);
+  return html.replace("</head>", `  ${tag}\n</head>`);
 }
 
 async function getPublishedArticle(id) {
@@ -48,13 +48,13 @@ async function articlePage(request, env) {
 
     const seoTitle = String(article.seo_title || `${article.title} | OX+ NEWS`).trim();
     const seoDescription = String(article.seo_description || article.excerpt || article.content || "Read the latest news from Rwanda, Africa and around the world on OX+ NEWS.")
-      .replace(/\\s+/g, " ").trim().slice(0, 160);
+      .replace(/\s+/g, " ").trim().slice(0, 160);
     const canonical = new URL("/article.html", url.origin);
     canonical.searchParams.set("id", article.id);
     const imageUrl = article.image_url || "";
     let html = await assetResponse.text();
 
-    html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
+    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
     html = setMeta(html, "name", "description", seoDescription);
     html = setMeta(html, "name", "robots", "index,follow,max-image-preview:large");
     html = setMeta(html, "property", "og:type", "article");
@@ -70,10 +70,10 @@ async function articlePage(request, env) {
     html = setMeta(html, "name", "twitter:image", imageUrl);
 
     const canonicalTag = `<link rel="canonical" href="${escapeHtml(canonical.href)}">`;
-    if (/<link\\s+rel=["']canonical["']/i.test(html)) {
-      html = html.replace(/<link\\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
+    if (/<link\s+rel=["']canonical["']/i.test(html)) {
+      html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/i, canonicalTag);
     } else {
-      html = html.replace("</head>", `  ${canonicalTag}\\n</head>`);
+      html = html.replace("</head>", `  ${canonicalTag}\n</head>`);
     }
 
     const structuredData = {
@@ -87,7 +87,7 @@ async function articlePage(request, env) {
       publisher: { "@type": "Organization", name: "OX+ NEWS" },
       mainEntityOfPage: canonical.href
     };
-    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>\\n</head>`);
+    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>\n</head>`);
 
     const headers = new Headers(assetResponse.headers);
     headers.set("Content-Type", "text/html; charset=utf-8");
