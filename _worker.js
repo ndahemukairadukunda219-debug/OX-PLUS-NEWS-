@@ -54,6 +54,7 @@ async function articlePage(request, env) {
     canonical.searchParams.set("id", article.id);
     const imageUrl = article.image_url || "";
     let html = await assetResponse.text();
+    html = html.replace("</head>", `  <script>window.OX_NEWS_ARTICLE_ID=${JSON.stringify(String(id))};</script>\n</head>`);
 
     html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(seoTitle)}</title>`);
     html = setMeta(html, "name", "description", seoDescription);
