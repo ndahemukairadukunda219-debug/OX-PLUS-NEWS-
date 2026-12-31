@@ -99,9 +99,64 @@ async function articlePage(request, env) {
   }
 }
 
+
+function xmlEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+  })[char]);
+}
+
+async function sitemapResponse(request, env) {
+  const origin = new URL(request.url).origin;
+  try {
+    const query = new URLSearchParams({
+      select: "id,published_at",
+      status: "eq.published",
+      order: "published_at.desc",
+      limit: "1000"
+    });
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/articles?${query}`, {
+      headers: {
+        apikey: SUPABASE_PUBLIC_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
+        Accept: "application/json"
+      }
+    });
+    if (!response.ok) throw new Error(`Supabase returned ${response.status}`);
+    const articles = await response.json();
+    const urls = [
+      { loc: `${origin}/`, priority: "1.0" },
+      { loc: `${origin}/about.html`, priority: "0.5" },
+      { loc: `${origin}/contact.html`, priority: "0.5" },
+      ...(Array.isArray(articles) ? articles : []).map(article => ({
+        loc: `${origin}/article?id=${encodeURIComponent(article.id)}`,
+        lastmod: article.published_at ? new Date(article.published_at).toISOString().slice(0, 10) : "",
+        priority: "0.8"
+      }))
+    ];
+    const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(item => `  <url><loc>${xmlEscape(item.loc)}</loc>${item.lastmod ? `<lastmod>${item.lastmod}</lastmod>` : ""}<changefreq>daily</changefreq><priority>${item.priority}</priority></url>`).join("\n")}\n</urlset>`;
+    return new Response(body, {
+      headers: {
+        "Content-Type": "application/xml; charset=utf-8",
+        "Cache-Control": "public, max-age=300"
+      }
+    });
+  } catch (error) {
+    console.error("Dynamic sitemap generation failed; serving static sitemap:", error);
+    return env.ASSETS.fetch(new Request(new URL("/sitemap.xml", origin), request));
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/sitemap.xml" && (request.method === "GET" || request.method === "HEAD")) {
+      if (request.method === "HEAD") {
+        const response = await sitemapResponse(request, env);
+        return new Response(null, { status: response.status, headers: response.headers });
+      }
+      return sitemapResponse(request, env);
+    }
     if ((url.pathname === "/article" || url.pathname === "/article.html") && (request.method === "GET" || request.method === "HEAD")) {
       if (request.method === "HEAD") return env.ASSETS.fetch(request);
       return articlePage(request, env);
