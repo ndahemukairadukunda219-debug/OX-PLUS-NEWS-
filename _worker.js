@@ -9,9 +9,10 @@ function escapeHtml(value) {
 
 function setMeta(html, attribute, name, value) {
   const escapedName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`<meta\s+[^>]*${attribute}=["']${escapedName}["'][^>]*>`, "i");
+  const pattern = new RegExp(`<meta\\s+[^>]*\\b${attribute}\\s*=\\s*["']${escapedName}["'][^>]*>`, "gi");
   const tag = `<meta ${attribute}="${name}" content="${escapeHtml(value)}">`;
-  if (pattern.test(html)) return html.replace(pattern, tag);
+  const updated = html.replace(pattern, tag);
+  if (updated !== html) return updated;
   return html.replace("</head>", `  ${tag}\n</head>`);
 }
 
